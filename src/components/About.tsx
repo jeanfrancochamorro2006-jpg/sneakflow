@@ -48,7 +48,7 @@ export default function About() {
                 className="object-cover scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent flex flex-col justify-end p-8 text-white">
-                <span className="text-primary font-bold text-xs uppercase tracking-wider mb-2">Original & Premium</span>
+                <span className="text-primary font-bold text-xs tracking-wider mb-2">Original & Premium</span>
                 <p className="text-2xl font-black leading-tight">Zapatillas que hablan por ti.</p>
               </div>
             </div>
@@ -57,7 +57,7 @@ export default function About() {
           {/* Right Column - Text Info */}
           <div className="lg:col-span-7 flex flex-col space-y-8">
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-widest text-primary mb-3">
+              <h2 className="text-xs font-bold tracking-widest text-primary mb-3">
                 Sobre Nosotros
               </h2>
               <h3 className="text-3xl sm:text-4xl font-black text-dark tracking-tight leading-tight">
@@ -89,7 +89,7 @@ export default function About() {
               {metrics.map((metric, i) => (
                 <div key={i} className="bg-light p-4 rounded-2xl border border-gray-50">
                   <span className="block text-2xl sm:text-3xl font-black text-dark">{metric.value}</span>
-                  <span className="block text-[11px] sm:text-xs text-gray-500 font-bold mt-1 uppercase tracking-wider">{metric.label}</span>
+                  <span className="block text-[11px] sm:text-xs text-gray-500 font-bold mt-1 tracking-wider">{metric.label}</span>
                 </div>
               ))}
             </div>

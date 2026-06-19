@@ -12,7 +12,7 @@ export default function Blog() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-primary mb-3">
+          <h2 className="text-xs font-bold tracking-widest text-primary mb-3">
             Revista SneakFlow
           </h2>
           <p className="text-3xl sm:text-4xl font-black text-dark tracking-tight">
@@ -44,7 +44,7 @@ export default function Blog() {
                   className="object-cover transform group-hover:scale-105 transition-transform duration-500"
                   sizes="(max-w-7xl) 25vw, (max-w-md) 50vw, 100vw"
                 />
-                <span className="absolute top-4 left-4 z-10 bg-dark text-white text-[10px] uppercase font-black tracking-widest px-3 py-1 rounded-full">
+                <span className="absolute top-4 left-4 z-10 bg-dark text-white text-[10px] font-black tracking-widest px-3 py-1 rounded-full">
                   {post.category}
                 </span>
               </div>

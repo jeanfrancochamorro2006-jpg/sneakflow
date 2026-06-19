@@ -43,7 +43,7 @@ export default function Benefits() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-primary mb-3">
+          <h2 className="text-xs font-bold tracking-widest text-primary mb-3">
             ¿Por qué elegirnos?
           </h2>
           <p className="text-3xl sm:text-4xl font-black text-dark tracking-tight">

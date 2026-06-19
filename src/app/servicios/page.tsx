@@ -45,13 +45,13 @@ export default function ServiciosPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <main className="flex-grow pt-28 pb-20">
+      <main className="flex-grow pt-32 md:pt-40 pb-20">
         
         {/* Header Section */}
         <section className="bg-light py-16 mb-16 border-y border-card-border/40">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="text-xs font-bold uppercase tracking-widest text-primary font-tech mb-2 inline-block">Garantía y Confianza</span>
-            <h1 className="text-3xl sm:text-4xl font-heading font-black italic uppercase tracking-wider text-white">Nuestros Servicios</h1>
+            <span className="text-xs font-bold tracking-widest text-primary font-tech mb-2 inline-block">Garantía y Confianza</span>
+            <h1 className="text-3xl sm:text-4xl font-heading font-black italic tracking-wider text-white">Nuestros Servicios</h1>
             <div className="w-12 h-0.5 bg-primary mx-auto mt-3 rounded-full" />
             <p className="text-sm text-gray-400 font-medium max-w-xl mx-auto mt-4 leading-relaxed">
               Descubre los beneficios y respaldos comerciales oficiales que hacen de SneakFlow una experiencia de compra premium y segura.
@@ -75,7 +75,7 @@ export default function ServiciosPage() {
 
                 {/* Text Panel */}
                 <div className="space-y-4 flex-grow">
-                  <h2 className="text-xl font-heading font-black italic uppercase tracking-wider text-white">
+                  <h2 className="text-xl font-heading font-black italic tracking-wider text-white">
                     {service.title}
                   </h2>
                   <p className="text-sm text-gray-400 font-medium leading-relaxed">
@@ -84,7 +84,7 @@ export default function ServiciosPage() {
                   
                   {/* Bullets List */}
                   <div className="pt-2">
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-bold text-gray-300 font-tech uppercase tracking-wider">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-bold text-gray-300 font-tech tracking-wider">
                       {service.details.map((bullet, idx) => (
                         <li key={idx} className="flex items-center gap-2">
                           <span className="w-1.5 h-1.5 bg-primary rounded-full" />

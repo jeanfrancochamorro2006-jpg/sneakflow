@@ -40,7 +40,7 @@ export default async function Page({ params }: PageProps) {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="flex-grow pt-24">
+      <main className="flex-grow pt-32 md:pt-40">
         <ProductDetailClient product={product} />
       </main>
       <Footer />

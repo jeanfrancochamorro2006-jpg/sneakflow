@@ -82,7 +82,7 @@ export default function HeroCarousel() {
               >
                 {/* Text Panel */}
                 <div className="flex flex-col space-y-4 sm:space-y-5 text-center lg:text-left z-10">
-                  <span className="inline-block self-center lg:self-start px-3.5 py-1 text-[11px] font-black tracking-widest text-primary bg-primary/10 rounded-full uppercase">
+                  <span className="inline-block self-center lg:self-start px-3.5 py-1 text-[11px] font-black tracking-widest text-primary bg-primary/10 rounded-full">
                     {slide.offerText}
                   </span>
                   <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-dark leading-tight">

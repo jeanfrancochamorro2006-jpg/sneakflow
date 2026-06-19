@@ -12,7 +12,7 @@ export default function ProductosPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="flex-grow pt-24">
+      <main className="flex-grow pt-32 md:pt-40">
         <Suspense
           fallback={
             <div className="min-h-[60vh] flex items-center justify-center bg-background">

@@ -101,15 +101,15 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           <div className="space-y-2">
             <div className="flex items-center gap-3">
               {product.tag && (
-                <span className="bg-primary text-white text-[10px] uppercase font-black tracking-widest px-3 py-1 rounded-full font-tech">
+                <span className="bg-primary text-white text-[10px] font-black tracking-widest px-3 py-1 rounded-full font-tech">
                   {product.tag === "Popular" ? "HOT" : product.tag}
                 </span>
               )}
-              <span className="text-xs text-gray-500 font-bold uppercase tracking-widest font-tech">
+              <span className="text-xs text-gray-500 font-bold tracking-widest font-tech">
                 {product.brand}
               </span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-heading font-black text-white tracking-tight leading-tight uppercase">
+            <h1 className="text-3xl sm:text-4xl font-heading font-black text-white tracking-tight leading-tight">
               {product.name}
             </h1>
           </div>
@@ -132,7 +132,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
               <span className="text-xs font-black text-white">{product.rating.toFixed(1)}</span>
             </div>
 
-            <span className={`text-xs font-bold uppercase flex items-center gap-1.5 ${
+            <span className={`text-xs font-bold flex items-center gap-1.5 ${
               product.stock <= 4 ? "text-red-500" : "text-green-500"
             }`}>
               <Check className="w-4 h-4" />
@@ -160,7 +160,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
 
           {/* Technical Specs List */}
           <div className="bg-light p-6 rounded-2xl border border-card-border/80 space-y-3">
-            <h3 className="text-xs font-heading font-bold uppercase tracking-wider text-white">Características Técnicas:</h3>
+            <h3 className="text-xs font-heading font-bold tracking-wider text-white">Características Técnicas:</h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-500 font-semibold list-disc list-inside">
               {product.features.map((feature, idx) => (
                 <li key={idx} className="leading-relaxed">{feature}</li>
@@ -173,7 +173,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             
             {/* Quantity Selector */}
             <div className="flex items-center gap-4">
-              <span className="text-xs font-heading font-bold uppercase tracking-wider text-gray-400">Cantidad:</span>
+              <span className="text-xs font-heading font-bold tracking-wider text-gray-400">Cantidad:</span>
               <div className="flex items-center bg-light border border-card-border rounded-xl px-2">
                 <button
                   onClick={decrementQty}
@@ -201,7 +201,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <button
                 onClick={handleAddToCart}
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-white hover:bg-gray-200 text-black font-bold py-4 px-6 rounded-2xl text-xs uppercase tracking-widest transition-all shadow-md cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-white hover:bg-gray-200 text-black font-bold py-4 px-6 rounded-2xl text-xs tracking-widest transition-all shadow-md cursor-pointer"
               >
                 {addedMessage ? (
                   <>
@@ -220,7 +220,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                 href={getWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-primary-hover text-white font-bold py-4 px-6 rounded-2xl text-xs uppercase tracking-widest transition-all shadow-lg shadow-primary/20 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-primary-hover text-white font-bold py-4 px-6 rounded-2xl text-xs tracking-widest transition-all shadow-lg shadow-primary/20 cursor-pointer"
               >
                 <MessageCircle className="w-5 h-5 fill-current" />
                 Comprar por WhatsApp
@@ -232,15 +232,15 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           <div className="grid grid-cols-3 gap-2.5 pt-4 text-center border-t border-card-border">
             <div className="flex flex-col items-center p-3 bg-light rounded-xl border border-card-border/60">
               <Truck className="w-5 h-5 text-primary mb-1" />
-              <span className="text-[10px] font-bold uppercase tracking-wider text-white">Envío Rápido</span>
+              <span className="text-[10px] font-bold tracking-wider text-white">Envío Rápido</span>
             </div>
             <div className="flex flex-col items-center p-3 bg-light rounded-xl border border-card-border/60">
               <ShieldCheck className="w-5 h-5 text-primary mb-1" />
-              <span className="text-[10px] font-bold uppercase tracking-wider text-white">Garantía Oficial</span>
+              <span className="text-[10px] font-bold tracking-wider text-white">Garantía Oficial</span>
             </div>
             <div className="flex flex-col items-center p-3 bg-light rounded-xl border border-card-border/60">
               <RefreshCw className="w-5 h-5 text-primary mb-1" />
-              <span className="text-[10px] font-bold uppercase tracking-wider text-white">Cambio de Talla</span>
+              <span className="text-[10px] font-bold tracking-wider text-white">Cambio de Talla</span>
             </div>
           </div>
 
@@ -251,7 +251,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
       {relatedProducts.length > 0 && (
         <section className="border-t border-card-border pt-16">
           <div className="mb-8">
-            <h2 className="text-2xl font-heading font-black text-white uppercase tracking-tight">Productos Relacionados</h2>
+            <h2 className="text-2xl font-heading font-black text-white tracking-tight">Productos Relacionados</h2>
             <div className="w-10 h-0.5 bg-primary mt-2 rounded-full" />
           </div>
 

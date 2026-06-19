@@ -36,7 +36,7 @@ export default function CarritoPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <main className="flex-grow pt-28 pb-16">
+      <main className="flex-grow pt-32 md:pt-40 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Header */}
@@ -49,7 +49,7 @@ export default function CarritoPage() {
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
-              <h1 className="text-3xl font-heading font-black text-white uppercase tracking-tight">Tu Carrito de Compras</h1>
+              <h1 className="text-3xl font-heading font-black text-white tracking-tight">Tu Carrito de Compras</h1>
               <p className="text-xs text-gray-500 font-semibold mt-1">Revisa y coordina tu pedido por WhatsApp.</p>
             </div>
           </div>
@@ -60,13 +60,13 @@ export default function CarritoPage() {
               <div className="w-16 h-16 rounded-full bg-background border border-card-border text-gray-500 flex items-center justify-center mb-6 shadow-sm">
                 <ShoppingCart className="w-8 h-8" />
               </div>
-              <h2 className="text-xl font-heading font-black text-white uppercase">Tu carrito está vacío</h2>
+              <h2 className="text-xl font-heading font-black text-white">Tu carrito está vacío</h2>
               <p className="text-xs text-gray-500 font-semibold mt-2 max-w-sm">
                 Añade zapatillas exclusivas desde nuestro catálogo para comenzar a armar tu pedido.
               </p>
               <Link
                 href="/productos"
-                className="mt-8 inline-flex items-center justify-center bg-white hover:bg-gray-200 text-black font-bold py-3 px-8 rounded-xl text-xs uppercase tracking-widest transition-all cursor-pointer shadow-md"
+                className="mt-8 inline-flex items-center justify-center bg-white hover:bg-gray-200 text-black font-bold py-3 px-8 rounded-xl text-xs tracking-widest transition-all cursor-pointer shadow-md"
               >
                 Explorar Catálogo
               </Link>
@@ -94,10 +94,10 @@ export default function CarritoPage() {
                         />
                       </div>
                       <div className="space-y-1">
-                        <span className="text-[9px] text-primary font-bold uppercase tracking-widest font-tech">
+                        <span className="text-[9px] text-primary font-bold tracking-widest font-tech">
                           {item.product.brand}
                         </span>
-                        <h3 className="text-sm font-heading font-black text-white uppercase leading-tight">
+                        <h3 className="text-sm font-heading font-black text-white leading-tight">
                           {item.product.name}
                         </h3>
                         <p className="text-xs text-gray-500 font-semibold">
@@ -155,14 +155,14 @@ export default function CarritoPage() {
                 <div className="flex justify-between items-center pt-2">
                   <Link
                     href="/productos"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-white transition-all uppercase tracking-wider font-tech"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-white transition-all tracking-wider font-tech"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     Seguir Comprando
                   </Link>
                   <button
                     onClick={clearCart}
-                    className="text-xs font-bold text-red-500 hover:text-red-400 hover:underline transition-all cursor-pointer uppercase tracking-wider font-tech"
+                    className="text-xs font-bold text-red-500 hover:text-red-400 hover:underline transition-all cursor-pointer tracking-wider font-tech"
                   >
                     Vaciar Carrito
                   </button>
@@ -171,21 +171,21 @@ export default function CarritoPage() {
 
               {/* Right Column: Checkout Summary Panel */}
               <div className="lg:col-span-4 bg-light p-6 sm:p-8 rounded-3xl border border-card-border space-y-6">
-                <h2 className="text-xs font-heading font-bold uppercase tracking-wider text-white border-b border-card-border pb-4">
+                <h2 className="text-xs font-heading font-bold tracking-wider text-white border-b border-card-border pb-4">
                   Resumen de la Orden
                 </h2>
 
                 <div className="space-y-3">
-                  <div className="flex justify-between text-xs font-semibold text-gray-500 font-tech uppercase">
+                  <div className="flex justify-between text-xs font-semibold text-gray-500 font-tech">
                     <span>Subtotal</span>
                     <span className="text-white font-bold font-tech">S/. {(cartTotal * 3.8).toFixed(2)}</span>
                   </div>
-                  <div className="flex justify-between text-xs font-semibold text-gray-500 font-tech uppercase">
+                  <div className="flex justify-between text-xs font-semibold text-gray-500 font-tech">
                     <span>Costo de Envío</span>
-                    <span className="text-green-500 font-bold uppercase font-tech">Gratis</span>
+                    <span className="text-green-500 font-bold font-tech">Gratis</span>
                   </div>
                   <div className="border-t border-card-border pt-4 flex justify-between">
-                    <span className="text-sm font-heading font-black text-white uppercase">Total</span>
+                    <span className="text-sm font-heading font-black text-white">Total</span>
                     <span className="text-xl font-tech font-bold text-white">S/. {(totalCost * 3.8).toFixed(2)}</span>
                   </div>
                 </div>
@@ -193,7 +193,7 @@ export default function CarritoPage() {
                 {/* Order via WhatsApp */}
                 <button
                   onClick={handleSendOrder}
-                  className="w-full inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-primary-hover text-white font-bold py-4 px-6 rounded-2xl text-xs uppercase tracking-widest transition-all shadow-lg shadow-primary/20 hover:shadow-primary/30 cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-primary-hover text-white font-bold py-4 px-6 rounded-2xl text-xs tracking-widest transition-all shadow-lg shadow-primary/20 hover:shadow-primary/30 cursor-pointer"
                 >
                   <MessageCircle className="w-5 h-5 fill-current" />
                   Solicitar pedido por WhatsApp
@@ -203,7 +203,7 @@ export default function CarritoPage() {
                 <div className="bg-background p-4 rounded-xl border border-card-border flex items-start gap-3">
                   <ShieldCheck className="w-7 h-7 text-primary flex-shrink-0" />
                   <div>
-                    <h4 className="text-[10px] font-heading font-bold text-white uppercase tracking-wider">Compra 100% Segura</h4>
+                    <h4 className="text-[10px] font-heading font-bold text-white tracking-wider">Compra 100% Segura</h4>
                     <p className="text-[10px] text-gray-500 font-semibold leading-relaxed mt-0.5">
                       Coordinamos el método de pago (Yape/Plin, transferencia o contraentrega) y dirección directamente contigo.
                     </p>

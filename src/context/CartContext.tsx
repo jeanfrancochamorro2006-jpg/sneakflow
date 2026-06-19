@@ -1,7 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useRef } from "react";
+import { Check } from "lucide-react";
 import { Product } from "@/data/products";
+
+interface CartNotification {
+  id: number;
+  name: string;
+}
 
 export interface CartItem {
   product: Product;
@@ -23,6 +29,9 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [notification, setNotification] = useState<CartNotification | null>(null);
+  const notifyIdRef = useRef(0);
+  const notifyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Load cart from localStorage once component mounts (avoiding SSR hydration errors)
   useEffect(() => {
@@ -48,7 +57,20 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [cartItems, isLoaded]);
 
+  // Auto-dismiss the toast notification
+  useEffect(() => {
+    if (!notification) return;
+    if (notifyTimerRef.current) clearTimeout(notifyTimerRef.current);
+    notifyTimerRef.current = setTimeout(() => setNotification(null), 2800);
+    return () => {
+      if (notifyTimerRef.current) clearTimeout(notifyTimerRef.current);
+    };
+  }, [notification]);
+
   const addToCart = (product: Product, quantity = 1) => {
+    notifyIdRef.current += 1;
+    setNotification({ id: notifyIdRef.current, name: product.name });
+
     setCartItems((prevItems) => {
       const existingItemIndex = prevItems.findIndex(
         (item) => item.product.id === product.id
@@ -118,6 +140,25 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+
+      {/* Add-to-cart toast notification (minimal pill) */}
+      {notification && (
+        <div
+          key={notification.id}
+          className="fixed top-24 sm:top-28 left-1/2 -translate-x-1/2 z-[100] animate-toast-in"
+          role="status"
+          aria-live="polite"
+        >
+          <div className="inline-flex items-center gap-2.5 bg-light/95 backdrop-blur-md border border-card-border rounded-full pl-2 pr-5 py-2 shadow-2xl shadow-black/40 max-w-[90vw]">
+            <span className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
+              <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
+            </span>
+            <span className="text-xs font-bold text-white font-poppins whitespace-nowrap overflow-hidden text-ellipsis">
+              Añadido al carrito
+            </span>
+          </div>
+        </div>
+      )}
     </CartContext.Provider>
   );
 }

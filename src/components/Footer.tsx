@@ -1,179 +1,195 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { MessageCircle, Mail, MapPin } from "lucide-react";
+import { MessageCircle, Mail, MapPin, ChevronDown, ArrowUpRight } from "lucide-react";
+import { FacebookIcon, InstagramIcon, TwitterIcon, WhatsAppIcon } from "@/components/icons/SocialIcons";
+
+const linkSections = [
+  {
+    id: "catalogo",
+    title: "Catálogo",
+    links: [
+      { label: "Todos los Modelos", href: "/productos" },
+      { label: "Nuevos Ingresos", href: "/productos?tag=Nuevo" },
+      { label: "Sport", href: "/productos?category=Sport" },
+      { label: "Urban", href: "/productos?category=Urban" },
+      { label: "Retro", href: "/productos?category=Retro" },
+    ],
+  },
+  {
+    id: "compradores",
+    title: "Compradores",
+    links: [
+      { label: "Envíos y Entregas", href: "/servicios" },
+      { label: "Garantía de Compra", href: "/servicios" },
+      { label: "Sobre Nosotros", href: "/nosotros" },
+      { label: "Guía de Tallas", href: "/blog" },
+      { label: "Preguntas Frecuentes", href: "/contacto" },
+    ],
+  },
+];
+
+const socialLinks = [
+  { name: "Instagram", href: "https://instagram.com", Icon: InstagramIcon, hover: "hover:bg-[#E1306C]" },
+  { name: "Facebook", href: "https://facebook.com", Icon: FacebookIcon, hover: "hover:bg-[#1877F2]" },
+  { name: "WhatsApp", href: "https://wa.me/51999999999", Icon: WhatsAppIcon, hover: "hover:bg-[#25D366]" },
+  { name: "Twitter", href: "https://twitter.com", Icon: TwitterIcon, hover: "hover:bg-white hover:text-black" },
+];
 
 export default function Footer() {
-  const socialLinks = [
-    {
-      href: "https://instagram.com",
-      icon: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          {...props}
-        >
-          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-        </svg>
-      ),
-    },
-    {
-      href: "https://facebook.com",
-      icon: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          {...props}
-        >
-          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-        </svg>
-      ),
-    },
-    {
-      href: "https://twitter.com",
-      icon: (props: React.SVGProps<SVGSVGElement>) => (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          {...props}
-        >
-          <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-        </svg>
-      ),
-    },
-  ];
+  // Single-open accordion (mobile only). null = all collapsed.
+  const [openId, setOpenId] = useState<string | null>(null);
+  const year = new Date().getFullYear();
+
+  const toggle = (id: string) => setOpenId((prev) => (prev === id ? null : id));
 
   return (
-    <footer className="bg-background border-t border-card-border/80 text-gray-500 py-16">
+    <footer className="relative bg-[#050505] pt-16 sm:pt-20 pb-10">
+      {/* Top accent line */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-12 border-b border-card-border/80">
-          
+        {/* Main Footer Content */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-x-8 md:gap-y-12">
           {/* Brand Col */}
-          <div className="flex flex-col space-y-5 lg:col-span-2">
-            <Link href="/" className="inline-block">
-              <span className="text-xl font-heading font-black italic tracking-wider text-white">
-                SNEAK<span className="text-primary font-heading font-black italic">FLOW</span>
+          <div className="flex flex-col space-y-5 md:col-span-2 mb-4 md:mb-0">
+            <Link href="/" className="inline-block group">
+              <span className="text-4xl font-heading text-white tracking-normal group-hover:text-primary transition-colors duration-300">
+                Sneak<span className="text-primary group-hover:text-white transition-colors duration-300">Flow</span>
               </span>
             </Link>
             <p className="text-xs text-gray-400 font-medium leading-relaxed max-w-sm">
-              Zapatillas deportivas y urbanas premium creadas para quienes no eligen entre el máximo rendimiento y el estilo de calle.
+              Más que una tienda de zapatillas, somos el punto de partida de tu próximo gran paso. Comodidad premium,
+              estilo auténtico y el mejor servicio a tu disposición.
             </p>
             {/* Social Icons */}
-            <div className="flex gap-3 pt-2">
-              {socialLinks.map((social, i) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={i}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-full bg-light border border-card-border text-gray-400 hover:text-primary hover:border-primary flex items-center justify-center transition-all"
-                  >
-                    <Icon className="w-4 h-4" />
-                  </a>
-                );
-              })}
+            <div className="flex items-center gap-3 pt-2">
+              {socialLinks.map(({ name, href, Icon, hover }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  className={`w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white ${hover} transition-colors border border-white/10`}
+                >
+                  <Icon className="w-4.5 h-4.5" />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Catalog Col */}
-          <div className="flex flex-col space-y-4">
-            <h3 className="text-xs font-heading font-bold uppercase tracking-widest text-white">
-              Catálogo
-            </h3>
-            <ul className="space-y-2.5">
-              <li>
-                <Link href="/productos" className="text-xs font-medium hover:text-white transition-colors">Todos los Modelos</Link>
-              </li>
-              <li>
-                <Link href="/productos?tag=Nuevo" className="text-xs font-medium hover:text-white transition-colors">Nuevos Ingresos</Link>
-              </li>
-              <li>
-                <Link href="/productos?category=Sport" className="text-xs font-medium hover:text-white transition-colors font-tech uppercase">Sport</Link>
-              </li>
-              <li>
-                <Link href="/productos?category=Urban" className="text-xs font-medium hover:text-white transition-colors font-tech uppercase">Urban</Link>
-              </li>
-              <li>
-                <Link href="/productos?category=Retro" className="text-xs font-medium hover:text-white transition-colors font-tech uppercase">Retro</Link>
-              </li>
-            </ul>
-          </div>
+          {/* Link sections (accordion on mobile, static columns on desktop) */}
+          {linkSections.map((section) => {
+            const isOpen = openId === section.id;
+            return (
+              <div key={section.id} className="border-b border-white/10 md:border-none">
+                <button
+                  type="button"
+                  onClick={() => toggle(section.id)}
+                  aria-expanded={isOpen}
+                  className="flex items-center justify-between w-full py-4 md:py-0 md:pointer-events-none md:cursor-default text-left"
+                >
+                  <h3 className="text-xs font-heading font-bold tracking-widest text-white uppercase">
+                    {section.title}
+                  </h3>
+                  <ChevronDown
+                    className={`w-4 h-4 text-gray-500 transition-transform duration-300 md:hidden ${
+                      isOpen ? "rotate-180 text-primary" : ""
+                    }`}
+                  />
+                </button>
+                <div
+                  className={`grid transition-[grid-template-rows] duration-300 ease-out md:grid-rows-[1fr] ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <ul className="overflow-hidden space-y-2.5 pb-5 md:pb-0 md:pt-4">
+                    {section.links.map((link) => (
+                      <li key={link.label}>
+                        <Link
+                          href={link.href}
+                          className="text-xs font-medium text-gray-400 hover:text-white hover:pl-1 transition-all inline-block"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            );
+          })}
 
-          {/* Buyers Col */}
-          <div className="flex flex-col space-y-4">
-            <h3 className="text-xs font-heading font-bold uppercase tracking-widest text-white">
-              Compradores
-            </h3>
-            <ul className="space-y-2.5 text-xs">
-              <li>
-                <Link href="/servicios" className="hover:text-white transition-colors">Envíos y Entregas</Link>
-              </li>
-              <li>
-                <Link href="/servicios" className="hover:text-white transition-colors">Garantía de Compra</Link>
-              </li>
-              <li>
-                <Link href="/nosotros" className="hover:text-white transition-colors">Sobre Nosotros</Link>
-              </li>
-              <li>
-                <Link href="/blog" className="hover:text-white transition-colors">Guía de Tallas</Link>
-              </li>
-              <li>
-                <Link href="/contacto" className="hover:text-white transition-colors">Preguntas Frecuentes</Link>
-              </li>
-            </ul>
+          {/* Contacts (accordion on mobile, static column on desktop) */}
+          <div className="border-b border-white/10 md:border-none">
+            <button
+              type="button"
+              onClick={() => toggle("contactos")}
+              aria-expanded={openId === "contactos"}
+              className="flex items-center justify-between w-full py-4 md:py-0 md:pointer-events-none md:cursor-default text-left"
+            >
+              <h3 className="text-xs font-heading font-bold tracking-widest text-white uppercase">Contactos</h3>
+              <ChevronDown
+                className={`w-4 h-4 text-gray-500 transition-transform duration-300 md:hidden ${
+                  openId === "contactos" ? "rotate-180 text-primary" : ""
+                }`}
+              />
+            </button>
+            <div
+              className={`grid transition-[grid-template-rows] duration-300 ease-out md:grid-rows-[1fr] ${
+                openId === "contactos" ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+              }`}
+            >
+              <ul className="overflow-hidden space-y-3 pb-5 md:pb-0 md:pt-4">
+                <li className="flex items-start gap-2.5 text-xs text-gray-400">
+                  <MapPin className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                  <span className="leading-relaxed">Av. Larco 123, Miraflores, Lima</span>
+                </li>
+                <li className="flex items-start gap-2.5 text-xs text-gray-400">
+                  <MessageCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                  <a
+                    href="https://wa.me/51999999999"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    +51 999 999 999
+                  </a>
+                </li>
+                <li className="flex items-start gap-2.5 text-xs text-gray-400">
+                  <Mail className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                  <a href="mailto:hello@sneakflow.com" className="hover:text-white transition-colors">
+                    hello@sneakflow.com
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
-
-          {/* Contacts Col */}
-          <div className="flex flex-col space-y-4">
-            <h3 className="text-xs font-heading font-bold uppercase tracking-widest text-white">
-              Contactos
-            </h3>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-2.5 text-xs text-gray-400">
-                <MapPin className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                <span className="leading-relaxed">Av. Larco 123, Miraflores, Lima</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-xs text-gray-400">
-                <MessageCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                <a href="https://wa.me/51999999999" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                  +51 999 999 999
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5 text-xs text-gray-400">
-                <Mail className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                <span className="hover:text-white transition-colors">hello@sneakflow.com</span>
-              </li>
-            </ul>
-          </div>
-
         </div>
 
         {/* Footer Bottom / Copyright */}
-        <div className="flex flex-col sm:flex-row items-center justify-between pt-8 text-[10px] font-bold tracking-wider uppercase text-gray-600">
-          <p>© {new Date().getFullYear()} SNEAKFLOW. Todos los derechos reservados.</p>
-          <div className="flex gap-6 mt-4 sm:mt-0">
-            <Link href="/nosotros" className="hover:text-gray-400 transition-colors">Políticas de Privacidad</Link>
-            <Link href="/contacto" className="hover:text-gray-400 transition-colors">Condiciones del Servicio</Link>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-12 pt-8 border-t border-white/10 text-[10px] font-bold tracking-wider text-gray-600">
+          <p className="text-center sm:text-left">© {year} SNEAKFLOW. Todos los derechos reservados.</p>
+          <div className="flex items-center gap-6">
+            <Link href="/nosotros" className="hover:text-gray-300 transition-colors">
+              Políticas de Privacidad
+            </Link>
+            <Link href="/contacto" className="hover:text-gray-300 transition-colors">
+              Condiciones del Servicio
+            </Link>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="hidden sm:inline-flex items-center gap-1 text-gray-500 hover:text-primary transition-colors"
+              aria-label="Volver arriba"
+            >
+              Subir
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
-
       </div>
     </footer>
   );

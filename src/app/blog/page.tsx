@@ -15,13 +15,13 @@ export default function BlogPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <main className="flex-grow pt-28 pb-20">
+      <main className="flex-grow pt-32 md:pt-40 pb-20">
         
         {/* Page Banner */}
         <section className="bg-light py-16 mb-16 border-y border-card-border/40">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="text-xs font-bold uppercase tracking-widest text-primary font-tech mb-2 inline-block">Nuestra Revista</span>
-            <h1 className="text-3xl sm:text-4xl font-heading font-black italic uppercase tracking-wider text-white">Revista SneakFlow</h1>
+            <span className="text-xs font-bold tracking-widest text-primary font-tech mb-2 inline-block">Nuestra Revista</span>
+            <h1 className="text-3xl sm:text-4xl font-heading font-black italic tracking-wider text-white">Revista SneakFlow</h1>
             <div className="w-12 h-0.5 bg-primary mx-auto mt-3 rounded-full" />
             <p className="text-sm text-gray-400 font-medium max-w-xl mx-auto mt-4 leading-relaxed">
               Mantente al día con las últimas noticias del calzado urbano, tips de estilo de vida, guías de compra e instrucciones de limpieza especializada.
@@ -46,7 +46,7 @@ export default function BlogPage() {
                     className="object-cover transform group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-w-7xl) 33vw, 100vw"
                   />
-                  <span className="absolute top-4 left-4 z-10 bg-background/95 text-primary text-[10px] uppercase font-tech font-bold tracking-widest px-3 py-1 rounded-full border border-primary/20">
+                  <span className="absolute top-4 left-4 z-10 bg-background/95 text-primary text-[10px] font-tech font-bold tracking-widest px-3 py-1 rounded-full border border-primary/20">
                     {post.category}
                   </span>
                 </div>
@@ -54,7 +54,7 @@ export default function BlogPage() {
                 {/* Info Content */}
                 <div className="p-6 sm:p-7 flex flex-col flex-grow">
                   {/* Meta items */}
-                  <div className="flex items-center gap-4 text-gray-400 text-[11px] font-bold mb-3 font-tech uppercase tracking-wider">
+                  <div className="flex items-center gap-4 text-gray-400 text-[11px] font-bold mb-3 font-tech tracking-wider">
                     <span className="flex items-center gap-1.5">
                       <User className="w-3.5 h-3.5 text-primary" />
                       {post.author}
@@ -65,7 +65,7 @@ export default function BlogPage() {
                     </span>
                   </div>
 
-                  <h2 className="text-lg font-heading font-black italic uppercase tracking-wider text-white leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                  <h2 className="text-lg font-heading font-black italic tracking-wider text-white leading-snug group-hover:text-primary transition-colors line-clamp-2">
                     {post.title}
                   </h2>
 
@@ -78,7 +78,7 @@ export default function BlogPage() {
                     href={`/blog/${post.slug}`}
                     className="pt-5 mt-5 border-t border-card-border/40 flex items-center justify-between group-hover:text-primary transition-colors font-tech"
                   >
-                    <span className="text-xs font-bold uppercase tracking-widest text-white group-hover:text-primary transition-colors">
+                    <span className="text-xs font-bold tracking-widest text-white group-hover:text-primary transition-colors">
                       Leer Artículo Completo
                     </span>
                     <div className="w-8 h-8 rounded-full bg-background border border-card-border/60 group-hover:border-primary group-hover:bg-primary group-hover:text-white flex items-center justify-center text-white transition-all">

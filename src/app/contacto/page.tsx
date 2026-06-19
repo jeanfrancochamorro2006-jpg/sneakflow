@@ -65,13 +65,13 @@ export default function ContactoPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <main className="flex-grow pt-28 pb-20">
+      <main className="flex-grow pt-32 md:pt-40 pb-20">
         
         {/* Banner Section */}
         <section className="bg-light py-16 mb-16 border-y border-card-border/40">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="text-xs font-bold uppercase tracking-widest text-primary font-tech mb-2 inline-block">¿Necesitas Ayuda?</span>
-            <h1 className="text-3xl sm:text-4xl font-heading font-black italic uppercase tracking-wider text-white">Contacto</h1>
+            <span className="text-xs font-bold tracking-widest text-primary font-tech mb-2 inline-block">¿Necesitas Ayuda?</span>
+            <h1 className="text-3xl sm:text-4xl font-heading font-black italic tracking-wider text-white">Contacto</h1>
             <div className="w-12 h-0.5 bg-primary mx-auto mt-3 rounded-full" />
             <p className="text-sm text-gray-400 font-medium max-w-xl mx-auto mt-4 leading-relaxed">
               ¿Tienes dudas sobre algún modelo, disponibilidad de tallas o quieres coordinar un envío especial? Escríbenos y te responderemos a la brevedad.
@@ -85,7 +85,7 @@ export default function ContactoPage() {
             
             {/* Left Panel: Contact info */}
             <div className="lg:col-span-5 space-y-6">
-              <h2 className="text-xl font-heading font-black italic uppercase tracking-wider text-white">Información de Contacto</h2>
+              <h2 className="text-xl font-heading font-black italic tracking-wider text-white">Información de Contacto</h2>
               <p className="text-sm text-gray-400 font-medium leading-relaxed">
                 Utiliza cualquiera de nuestros canales oficiales para recibir soporte. Priorizamos la atención inmediata vía WhatsApp.
               </p>
@@ -104,7 +104,7 @@ export default function ContactoPage() {
                         <Icon className="w-5 h-5" />
                       </div>
                       <div className="space-y-1">
-                        <h3 className="text-xs font-bold font-tech uppercase tracking-wider text-white">{info.title}</h3>
+                        <h3 className="text-xs font-bold font-tech tracking-wider text-white">{info.title}</h3>
                         {isLink ? (
                           <a
                             href={info.href}
@@ -117,7 +117,7 @@ export default function ContactoPage() {
                         ) : (
                           <span className="text-sm font-semibold text-gray-300 block">{info.value}</span>
                         )}
-                        <span className="text-[10px] text-gray-500 font-bold block font-tech uppercase tracking-wider">{info.label}</span>
+                        <span className="text-[10px] text-gray-500 font-bold block font-tech tracking-wider">{info.label}</span>
                       </div>
                     </div>
                   );
@@ -134,7 +134,7 @@ export default function ContactoPage() {
                   <div className="w-14 h-14 rounded-full bg-green-500/10 text-green-400 border border-green-500/20 flex items-center justify-center shadow-inner">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h3 className="text-lg font-heading font-black italic uppercase tracking-wider text-white">¡Mensaje Enviado con Éxito!</h3>
+                  <h3 className="text-lg font-heading font-black italic tracking-wider text-white">¡Mensaje Enviado con Éxito!</h3>
                   <p className="text-sm text-gray-400 font-medium max-w-sm">
                     Hemos recibido tus datos correctamente. Un asesor comercial se pondrá en contacto contigo en las próximas horas.
                   </p>
@@ -142,11 +142,11 @@ export default function ContactoPage() {
               ) : (
                 /* Form fields */
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <h2 className="text-xl font-heading font-black italic uppercase tracking-wider text-white mb-2">Envíanos un Mensaje</h2>
+                  <h2 className="text-xl font-heading font-black italic tracking-wider text-white mb-2">Envíanos un Mensaje</h2>
                   
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label htmlFor="name" className="text-xs font-bold text-gray-400 font-tech uppercase tracking-wider">Nombre Completo *</label>
+                      <label htmlFor="name" className="text-xs font-bold text-gray-400 font-tech tracking-wider">Nombre Completo *</label>
                       <input
                         type="text"
                         name="name"
@@ -159,7 +159,7 @@ export default function ContactoPage() {
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label htmlFor="email" className="text-xs font-bold text-gray-400 font-tech uppercase tracking-wider">Correo Electrónico *</label>
+                      <label htmlFor="email" className="text-xs font-bold text-gray-400 font-tech tracking-wider">Correo Electrónico *</label>
                       <input
                         type="email"
                         name="email"
@@ -174,7 +174,7 @@ export default function ContactoPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="phone" className="text-xs font-bold text-gray-400 font-tech uppercase tracking-wider">Teléfono o Celular (Opcional)</label>
+                    <label htmlFor="phone" className="text-xs font-bold text-gray-400 font-tech tracking-wider">Teléfono o Celular (Opcional)</label>
                     <input
                       type="tel"
                       name="phone"
@@ -187,7 +187,7 @@ export default function ContactoPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="message" className="text-xs font-bold text-gray-400 font-tech uppercase tracking-wider">Mensaje o Consulta *</label>
+                    <label htmlFor="message" className="text-xs font-bold text-gray-400 font-tech tracking-wider">Mensaje o Consulta *</label>
                     <textarea
                       name="message"
                       id="message"
@@ -202,7 +202,7 @@ export default function ContactoPage() {
 
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-bold py-4 rounded-xl text-sm transition-all shadow-md shadow-primary/20 cursor-pointer font-tech uppercase tracking-widest"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-bold py-4 rounded-xl text-sm transition-all shadow-md shadow-primary/20 cursor-pointer font-tech tracking-widest"
                   >
                     <Send className="w-4 h-4" />
                     Enviar Mensaje

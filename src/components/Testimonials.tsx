@@ -62,14 +62,12 @@ export default function Testimonials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
-          <div className="max-w-xl">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-primary mb-3">
-              Opiniones de Clientes
-            </h2>
-            <p className="text-3xl sm:text-4xl font-black text-dark tracking-tight">
+        <div className="flex flex-col md:flex-row items-center md:items-end justify-between mb-16 gap-6 md:gap-0">
+          <div className="text-center md:text-left flex flex-col items-center md:items-start">
+            <span className="text-xs font-bold tracking-widest text-primary mb-3 block font-tech">Opiniones de Clientes</span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black text-dark tracking-tight leading-none">
               Lo que dicen de nosotros
-            </p>
+            </h2>
             <div className="w-16 h-1 bg-primary mt-4 rounded-full" />
           </div>
           
@@ -141,7 +139,7 @@ export default function Testimonials() {
                       {/* Author Info */}
                       <div className="flex items-center gap-4 border-t border-gray-100 pt-5">
                         {/* Custom Premium Initials-Based Avatar */}
-                        <div className="w-11 h-11 rounded-full bg-primary/10 text-primary flex items-center justify-center font-black text-sm uppercase shadow-inner">
+                        <div className="w-11 h-11 rounded-full bg-primary/10 text-primary flex items-center justify-center font-black text-sm shadow-inner">
                           {initials}
                         </div>
                         <div>

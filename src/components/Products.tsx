@@ -27,7 +27,7 @@ export default function Products() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-primary mb-3">
+          <h2 className="text-xs font-bold tracking-widest text-primary mb-3">
             Nuestro Catálogo
           </h2>
           <p className="text-3xl sm:text-4xl font-black text-dark tracking-tight">
@@ -74,7 +74,7 @@ export default function Products() {
               >
                 {/* Badge Tag */}
                 {product.tag && (
-                  <span className="absolute top-4 left-4 z-10 bg-primary text-white text-[10px] uppercase font-black tracking-wider px-3 py-1 rounded-full shadow-sm">
+                  <span className="absolute top-4 left-4 z-10 bg-primary text-white text-[10px] font-black tracking-wider px-3 py-1 rounded-full shadow-sm">
                     {product.tag}
                   </span>
                 )}
@@ -95,7 +95,7 @@ export default function Products() {
 
                 {/* Info Container */}
                 <div className="p-6 flex flex-col flex-grow">
-                  <span className="text-xs text-primary font-bold tracking-widest uppercase">
+                  <span className="text-xs text-primary font-bold tracking-widest">
                     {product.category}
                   </span>
                   <h3 className="text-lg font-black text-dark mt-1 line-clamp-1 group-hover:text-primary transition-colors">
