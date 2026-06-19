@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Star, ShoppingBag } from "lucide-react";
+import { Star, ShoppingBag } from "lucide-react";
 import { Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 
@@ -20,6 +20,10 @@ const getTagline = (category: string) => {
     default: return 'Edición Premium';
   }
 };
+
+// Diagonal accent (brand red for every card)
+const ACCENT = '#ff4b4b';
+const LIGHT_TONE = '#f2ecee';
 
 const renderBrandLogo = (brandName: string) => {
   const b = brandName.toLowerCase();
@@ -63,37 +67,35 @@ export default function ProductCard({ product }: ProductCardProps) {
     : 0;
 
   return (
-    <div className="group flex flex-col bg-light rounded-2xl sm:rounded-[32px] overflow-hidden border border-card-border/60 hover:shadow-2xl hover:shadow-white/5 transition-all duration-300 relative h-full p-2 sm:p-3 font-poppins">
+    <div
+      className="group relative flex flex-col h-full rounded-3xl overflow-hidden border border-card-border/40 shadow-lg hover:shadow-2xl hover:shadow-black/50 hover:-translate-y-1 transition-all duration-300 font-poppins"
+      style={{ background: `linear-gradient(125deg, ${LIGHT_TONE} 0%, ${LIGHT_TONE} 44%, ${ACCENT} 44%, ${ACCENT} 100%)` }}
+    >
+      {/* Tag Badge */}
+      <span className="absolute top-3.5 left-3.5 z-20 bg-black/75 text-white backdrop-blur-md text-[9px] font-bold tracking-widest px-3 py-1 rounded-full">
+        {product.tag === "Popular" ? "Best Seller" : product.tag || "Destacado"}
+      </span>
 
-      {/* Clickable Image & Info Area */}
-      <Link href={`/productos/${product.slug}`} className="block flex-grow group/link cursor-pointer">
+      {/* Discount Badge */}
+      {discount > 0 && (
+        <span className="absolute top-11 left-3.5 z-20 bg-primary text-white text-[9px] font-black px-2.5 py-0.5 rounded-full tracking-wider shadow-md">
+          -{discount}%
+        </span>
+      )}
 
-        {/* Image Frame */}
-        <div className="relative w-full aspect-square bg-[#0c0d11]/80 rounded-xl sm:rounded-[24px] flex items-center justify-center overflow-hidden border border-card-border/30">
+      {/* Brand Logo */}
+      <div className="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-md">
+        {renderBrandLogo(product.brand)}
+      </div>
 
-          {/* Best Seller / Tag Badge */}
-          <span className="absolute top-2 left-2 sm:top-3.5 sm:left-3.5 z-10 bg-black/60 text-white backdrop-blur-md text-[8px] sm:text-[9px] font-bold tracking-wider sm:tracking-widest px-2 sm:px-3 py-0.5 sm:py-1 rounded-full border border-white/5 font-poppins">
-            {product.tag === "Popular" ? "Best Seller" : product.tag || "Destacado"}
-          </span>
-
-          {/* Discount Badge */}
-          {discount > 0 && (
-            <span className="absolute bottom-2 left-2 sm:bottom-3.5 sm:left-3.5 z-10 bg-primary text-white text-[8px] font-bold px-2 py-0.5 rounded-full tracking-wider font-poppins">
-              -{discount}%
-            </span>
-          )}
-
-          {/* Brand Logo Circular Badge */}
-          <div className="absolute top-2 right-2 sm:top-3.5 sm:right-3.5 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white flex items-center justify-center shadow-md">
-            {renderBrandLogo(product.brand)}
-          </div>
-
-          {/* Product Image Carousel (CSS crossfade — no mount/unmount) */}
+      <Link href={`/productos/${product.slug}`} className="flex flex-col flex-grow cursor-pointer">
+        {/* Image — floats over the light part of the diagonal */}
+        <div className="relative w-full aspect-square px-5 pt-8">
           <div className="relative w-full h-full">
             {product.gallery.map((src, i) => (
               <div
                 key={i}
-                className={`absolute inset-0 flex items-center justify-center p-3 sm:p-6 transition-opacity duration-500 ease-out ${
+                className={`absolute inset-0 flex items-center justify-center transition-opacity duration-500 ease-out ${
                   i === currentImageIndex ? "opacity-100" : "opacity-0"
                 }`}
               >
@@ -101,76 +103,56 @@ export default function ProductCard({ product }: ProductCardProps) {
                   src={src}
                   alt={product.name}
                   fill
-                  className="object-contain drop-shadow-[0_12px_24px_rgba(255,75,75,0.08)]"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-contain drop-shadow-[0_18px_22px_rgba(0,0,0,0.35)] transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 />
               </div>
             ))}
-
-            {/* Cloud Hover Overlay */}
-            <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
-               <span className="bg-white/90 backdrop-blur-md text-black px-5 py-2.5 rounded-full font-bold text-[11px] tracking-widest font-poppins shadow-[0_0_20px_rgba(255,255,255,0.3)] transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 flex items-center gap-2">
-                 Ver más detalles
-                 <ArrowUpRight className="w-3.5 h-3.5" />
-               </span>
-            </div>
-          </div>
-
-          {/* Carousel Dot Indicators */}
-          <div className="absolute bottom-3.5 left-1/2 transform -translate-x-1/2 flex gap-1 z-30">
-            {product.gallery.map((_, i) => (
-              <span 
-                key={i} 
-                className={`h-1.5 rounded-full transition-all duration-300 ${i === currentImageIndex ? 'w-3 bg-white' : 'w-1.5 bg-white/40'}`} 
-              />
-            ))}
           </div>
         </div>
 
-        {/* Content Box */}
-        <div className="px-1.5 sm:px-3 pt-3 sm:pt-4 pb-1 flex flex-col flex-grow">
-          {/* Brand & Rating Row */}
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[9px] sm:text-[10px] text-gray-500 font-bold tracking-wider font-poppins truncate">
+        {/* Info — sits on the colored part, white text */}
+        <div className="px-4 sm:px-5 pt-2 pb-3 flex flex-col items-center text-center text-white flex-grow">
+          <div className="flex items-center gap-2">
+            <span className="text-[9px] sm:text-[10px] font-bold tracking-widest text-white/70 uppercase">
               {product.brand}
             </span>
-            <div className="flex gap-0.5 items-center flex-shrink-0">
-              <Star className="w-3 h-3 fill-yellow-500 text-yellow-500" />
-              <span className="text-[10px] font-bold text-gray-400 ml-0.5 font-poppins">
-                {product.rating.toFixed(1)}
-              </span>
-            </div>
+            <span className="flex items-center gap-0.5">
+              <Star className="w-3 h-3 fill-yellow-300 text-yellow-300" />
+              <span className="text-[10px] font-bold text-white/90">{product.rating.toFixed(1)}</span>
+            </span>
           </div>
 
-          {/* Product Full Name */}
-          <h3 className="text-[13px] sm:text-[15px] font-bold text-white group-hover:text-primary transition-colors tracking-tight leading-snug mt-1 font-poppins line-clamp-2 min-h-[2.25rem] sm:min-h-[2.5rem]">
+          <h3 className="text-[14px] sm:text-base font-black tracking-tight leading-tight mt-1 line-clamp-2 drop-shadow-sm">
             {product.name}
           </h3>
 
-          {/* Tagline / Subtitle */}
-          <span className="text-[10px] sm:text-[11px] text-gray-500 font-medium mt-0.5 font-poppins">
+          <span className="text-[10px] sm:text-[11px] font-medium text-white/80 mt-1">
             {getTagline(product.category)}
-            {product.stock <= 4 && (
-              <span className="text-red-500 font-bold ml-1.5">• ¡Últimas {product.stock}!</span>
-            )}
           </span>
 
-          {/* Description (hidden on small screens to keep 2-col cards clean) */}
-          <p className="hidden sm:block text-gray-400 text-xs mt-2 font-light leading-relaxed flex-grow line-clamp-2 font-poppins">
-            {product.description}
-          </p>
-        </div>
+          {product.stock <= 4 && (
+            <span className="text-[10px] font-bold text-white mt-1 bg-black/25 px-2 py-0.5 rounded-full">
+              ¡Últimas {product.stock} unidades!
+            </span>
+          )}
 
+          {/* Price */}
+          <div className="mt-2 flex items-baseline gap-2">
+            <span className="text-xl sm:text-2xl font-black tracking-tight drop-shadow-sm">
+              S/. {(product.price * 3.8).toFixed(0)}
+            </span>
+            {discount > 0 && (
+              <span className="text-xs font-bold text-white/60 line-through">
+                S/. {(product.originalPrice! * 3.8).toFixed(0)}
+              </span>
+            )}
+          </div>
+        </div>
       </Link>
 
-      {/* Footer (Price and Buy Button) — stacks on mobile, inline on larger screens */}
-      <div className="px-1.5 sm:px-3 pt-2 pb-1 sm:pb-1 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mt-auto">
-        {/* Price Badge */}
-        <div className="bg-background border border-card-border/40 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-bold text-xs sm:text-sm font-poppins text-center sm:text-left self-start">
-          S/. {(product.price * 3.8).toFixed(0)}
-        </div>
-
-        {/* Buy Now Button */}
+      {/* Add to cart — solid pill button over the colored part */}
+      <div className="px-4 sm:px-5 pb-5 pt-1 mt-auto flex justify-center">
         <button
           onClick={(e) => {
             e.preventDefault();
@@ -178,13 +160,16 @@ export default function ProductCard({ product }: ProductCardProps) {
             addToCart(product);
           }}
           aria-label={`Añadir ${product.name} al carrito`}
-          className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto bg-white hover:bg-primary text-black hover:text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-full font-bold text-[11px] tracking-wider transition-all cursor-pointer shadow-md font-poppins z-30 relative"
+          className="group/btn relative inline-flex items-center justify-center gap-2 w-full bg-white text-[#d11f2a] hover:text-white px-4 py-3 rounded-full font-black text-[11px] sm:text-xs tracking-widest uppercase shadow-[0_8px_20px_-6px_rgba(0,0,0,0.5)] hover:shadow-[0_10px_24px_-4px_rgba(0,0,0,0.6)] active:scale-[0.97] transition-all duration-300 cursor-pointer overflow-hidden"
         >
-          <span>Añadir</span>
-          <ShoppingBag className="w-3.5 h-3.5" />
+          {/* Fill that wipes in on hover */}
+          <span className="absolute inset-0 bg-black translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300 ease-out" />
+          <span className="relative flex items-center justify-center w-5 h-5 rounded-full bg-[#d11f2a] text-white group-hover/btn:bg-white group-hover/btn:text-black transition-colors duration-300">
+            <ShoppingBag className="w-3 h-3" strokeWidth={2.5} />
+          </span>
+          <span className="relative">Añadir al carrito</span>
         </button>
       </div>
-
     </div>
   );
 }
